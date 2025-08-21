@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup Form</title>
+    <script>
+        function validateForm(){
+            let username = document.forms["signupForm"] ["username"].value;
+            let password = document.forms["signupForm"] ["password"].value;
+            let email = document.forms["signupForm"] ["email"].value;
+            let country = document.forms["signupForm"] ["country"].value;
+            let gender = document.forms["signupForm"] ["gender"].value;
+            let hobbies = document.forms["signupForm"] ["hobbies"].value;
+
+            if (username.length < 8) {
+                alert("Username must be at least 8 characters long.");
+                return false;
+            }
+
+            if (password.length < 6 || !/\d/.test(password)) {
+                alert("Username must be at least 6 characters long and contain at least one digit.");
+                return false;
+            }
+
+            if (country === "") {
+                alert("Please select a country.");
+                return false;
+            }
+
+            if (gender === "") {
+                alert("Please select a gender.");
+                return false;
+            }
+        }
+    </script>
+</head>
+<body>
+    <h2>Signup Form</h2>
+    <form Name="signupForm" onsubmit="return validateForm()">
+        Username: <input type="text" name="username"><br><br>
+        Password: <input type="text" name="password"><br><br>
+        Country: <select name="country">
+            <option value="" >Select Country</option>
+            <option value="Nepal" >Nepal</option>
+            <option value="India" >India</option>
+            <option value="USA" >USA</option>
+        </select><br><br>
+    </form>
+</body>
+</html>
